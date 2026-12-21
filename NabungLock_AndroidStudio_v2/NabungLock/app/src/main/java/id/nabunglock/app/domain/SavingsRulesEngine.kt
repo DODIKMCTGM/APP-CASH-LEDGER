@@ -1,0 +1,82 @@
+package id.nabunglock.app.domain
+
+import id.nabunglock.app.data.db.HolidayEntity
+import java.time.DayOfWeek
+import java.time.LocalDate
+
+object SavingsRulesEngine {
+
+    /**
+     * Senin sampai Sabtu (kecuali hari libur) adalah hari wajib menabung.
+     * Minggu dan seluruh hari libur sekolah/nasional adalah hari bebas.
+     */
+    fun isFreeDay(date: LocalDate, holidays: Map<String, HolidayEntity>): Boolean {
+        if (date.dayOfWeek == DayOfWeek.SUNDAY) return true
+        return holidays.containsKey(date.toString())
+    }
+
+    fun isMandatoryDay(date: LocalDate, holidays: Map<String, HolidayEntity>): Boolean {
+        return !isFreeDay(date, holidays)
+    }
+
+    /**
+     * Menghitung perkiraan tanggal selesai berdasarkan sisa target dan jatah harian
+     * dengan melewati hari Minggu dan hari libur.
+     */
+    fun estimateEndDate(
+        startDate: LocalDate,
+        remainingAmount: Long,
+        dailyQuota: Long,
+        holidays: Map<String, HolidayEntity>
+    ): LocalDate {
+        if (remainingAmount <= 0 || dailyQuota <= 0) return startDate
+        val requiredDays = ((remainingAmount + dailyQuota - 1) / dailyQuota).toInt()
+        var current = startDate
+        var counted = 0
+        var guard = 0
+        while (counted < requiredDays && guard < 3650) {
+            if (isMandatoryDay(current, holidays)) {
+                counted++
+            }
+            if (counted < requiredDays) {
+                current = current.plusDays(1)
+            }
+            guard++
+        }
+        return current
+    }
+
+    /**
+     * Validasi aturan setoran harian:
+     * - Tidak boleh membayar hari esok lebih awal
+     * - Pada hari wajib, nominal harus tepat sama dengan jatah harian (tidak boleh digabung)
+     * - Pada hari bebas, nominal bebas asal > 0
+     */
+    fun validateDeposit(
+        depositDate: LocalDate,
+        today: LocalDate,
+        amount: Long,
+        dailyQuota: Long,
+        isMandatory: Boolean,
+        alreadyDepositedTodayMandatory: Boolean
+    ): String? {
+        if (depositDate.isAfter(today)) {
+            return "Tidak boleh membayar jatah hari berikutnya lebih awal."
+        }
+        if (depositDate.isBefore(today)) {
+            return "Setoran hari ini hanya berlaku untuk tanggal hari ini."
+        }
+        if (amount <= 0L) {
+            return "Nominal setoran harus lebih dari Rp0."
+        }
+        if (isMandatory) {
+            if (alreadyDepositedTodayMandatory) {
+                return "Setoran wajib hari ini sudah tercatat. Tidak bisa menggabungkan dua jatah."
+            }
+            if (amount != dailyQuota) {
+                return "Pada hari wajib, nominal harus tepat sesuai jatah harian (tidak boleh kurang, lebih, atau digabung)."
+            }
+        }
+        return null
+    }
+}
