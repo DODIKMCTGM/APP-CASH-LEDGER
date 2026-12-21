@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green_primary">#15803D</color>
+    <color name="green_primary_dark">#14532D</color>
+    <color name="green_accent">#22C55E</color>
+    <color name="green_soft">#DCFCE7</color>
+    <color name="green_surface">#F0FDF4</color>
+
+    <color name="dark_text">#0F172A</color>
+    <color name="muted_text">#475569</color>
+    <color name="subtle_text">#64748B</color>
+    <color name="dark_card">#0F291E</color>
+    <color name="dark_border">#CBD5E1</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="bg_light">#F8FAFC</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="divider">#E2E8F0</color>
+
+    <color name="status_success">#16A34A</color>
+    <color name="status_success_bg">#DCFCE7</color>
+    <color name="status_warning">#D97706</color>
+    <color name="status_warning_bg">#FEF3C7</color>
+    <color name="status_danger">#DC2626</color>
+    <color name="status_danger_bg">#FEE2E2</color>
+    <color name="status_free">#0284C7</color>
+    <color name="status_free_bg">#E0F2FE</color>
+    <color name="launcher_bg">#1A476E</color>
+</resources>

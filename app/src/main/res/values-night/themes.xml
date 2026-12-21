@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NabungLock" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/green_primary</item>
+        <item name="colorOnPrimary">@color/dark_card</item>
+        <item name="colorPrimaryContainer">@color/green_soft</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorSecondary">@color/dark_card</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+        <item name="android:statusBarColor">@color/dark_card</item>
+        <item name="android:navigationBarColor">@color/surface_white</item>
+    </style>
+
+    <style name="Theme.NabungLock.Splash" parent="Theme.NabungLock">
+        <item name="android:windowBackground">@color/dark_card</item>
+        <item name="android:statusBarColor">@color/dark_card</item>
+        <item name="android:navigationBarColor">@color/dark_card</item>
+    </style>
+
+    <style name="Theme.NabungLock.Overlay" parent="Theme.NabungLock">
+        <item name="android:windowBackground">@color/dark_card</item>
+        <item name="android:statusBarColor">@color/dark_card</item>
+    </style>
+</resources>
